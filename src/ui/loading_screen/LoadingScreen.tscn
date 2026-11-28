@@ -43,6 +43,7 @@ _data = {
 }
 
 [node name="LoadingScreen" type="CanvasLayer" unique_id=1274100652]
+layer = 2
 script = ExtResource("1_sytg7")
 
 [node name="Panel" type="Panel" parent="." unique_id=615700301]

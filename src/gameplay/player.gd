@@ -53,7 +53,12 @@ func _process(delta: float) -> void:
 			"stretch_direction", 
 			global_position.direction_to(nearest_danger)
 		)
-		print("Proximity factor: ", calculate_proximity_factor(global_position.distance_to(nearest_danger)))
+		if global_position.distance_to(nearest_danger) <= ($CollisionShape2D.shape as CircleShape2D).radius:
+			#condition for the player to be sucked in
+			freeze = true
+			in_danger = false
+			SignalBus.emit("player_died", [true, nearest_danger])
+			return
 
 func _on_collision_trigger_body_entered(body: Node2D) -> void:
 	if body is RigidBody2D:
@@ -62,7 +67,6 @@ func _on_collision_trigger_body_entered(body: Node2D) -> void:
 		$Sprite2D.scale *= (self.mass + body.mass)/self.mass
 		self.mass += body.mass
 		$GravityArea2D.gravity = self.mass * GRAVITY
-		print("Player mass increased by ", body.mass)
 		body.queue_free()
 
 func danger_proximity_handler(data: Array):
@@ -73,13 +77,16 @@ func danger_proximity_handler(data: Array):
 @warning_ignore("unused_parameter")
 func entered_gravity_layer_handler(data: Variant = null):
 	gravity_layers += 1
+	print("Entered a layer")
 
 @warning_ignore("unused_parameter")
 func left_gravity_layer_handler(data: Variant = null):
 	gravity_layers -= 1
+	print("Left a layer")
 	if not gravity_layers:
-		SignalBus.emit("player_died", true)
-		self.sleeping = true
+		print("Player: I escaped all gravity!")
+		SignalBus.emit("player_died", [false, null])
+		freeze = true
 
 @warning_ignore("unused_parameter")
 func safe_distance_handler(danger_pos: Vector2):

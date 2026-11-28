@@ -3,7 +3,8 @@ extends ColorRect
 var is_player_dead: bool = false
 var switch_duration: float = 2
 var player_died_text: TextureRect
-var death_text_shader: ShaderMaterial
+@export var death_text_shader: Shader
+var material_instance: ShaderMaterial
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,16 +15,20 @@ func _process(delta: float) -> void:
 	if is_player_dead && self.color.a < 1.0:
 		self.color.a += delta
 		
-func player_died_handler(data: Variant = null):
+func player_died_handler(data: Array):
+	visible = true
 	is_player_dead = true
 	#jesli otrzyma true, to oznacza ze nas wsyslo, else ze wylecielismy
-	player_died_text = $YouGotSucked if (data as bool) else $YouWentTooFar
+	player_died_text = $YouGotSucked if (data[0]) else $YouWentTooFar
 	player_died_text.visible = true
-	death_text_shader = player_died_text.material
+	material_instance = ShaderMaterial.new()
+	material_instance.shader = death_text_shader
+	player_died_text.material = material_instance
 	var t = create_tween()
+	if data[0]: t.tween_interval(1) #allow camera to zoom in first
 	t.tween_property(self, "self_modulate", Color(0,0,0,1), switch_duration / 3) 
-	t.tween_method(set_delta_of_shader, 0.0, 1.0, switch_duration)
+	t.tween_method(set_delta_of_shader, 0.0, 1.0, switch_duration / 4)
 
 func set_delta_of_shader(delta: float):
-	death_text_shader.set_shader_parameter("percentage", delta)
+	material_instance.set_shader_parameter("percentage", delta)
 	

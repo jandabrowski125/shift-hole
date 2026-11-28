@@ -22,6 +22,7 @@ func _process(delta: float) -> void:
 	speed_scale = pow((1 - distance_to_danger/160),2)
 	gravity = (closest_danger - global_position)*1000
 	lifetime = sqrt(2 * closest_danger.distance_to(global_position) / gravity.length())
+	
 func handle_danger_proximity(data: Array):
 	closest_danger = data[0] as Vector2
 	in_danger = true
