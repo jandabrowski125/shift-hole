@@ -16,11 +16,10 @@ func _process(delta: float):
 	if isStretched:
 		if body_in_proximity == null:
 			return
+		var distance_to_player: float = global_position.distance_to(body_in_proximity.global_position)
 		material_instance.set_shader_parameter(
 			"proximity_factor",
-			calculate_proximity_factor(
-				global_position.distance_to(body_in_proximity.global_position)
-			)
+			calculate_proximity_factor(distance_to_player)
 		)
 		material_instance.set_shader_parameter(
 			"stretch_direction", 
@@ -44,3 +43,12 @@ func calculate_proximity_factor(
 	maximum: float = 0.2
 ):
 	return min(maximum * (1 - distance/radius), maximum)
+
+func _on_gravity_body_entered(body: Node2D) -> void:
+	if body.is_in_group("players"):
+		SignalBus.emit("entered_gravity_layer")
+
+func _on_gravity_body_exited(body: Node2D) -> void:
+	if body.is_in_group("players"):
+		SignalBus.emit("left_gravity_layer")
+	pass # Replace with function body.

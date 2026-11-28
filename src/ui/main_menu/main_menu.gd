@@ -1,8 +1,9 @@
 extends Control
 
 @export var initial_scene: StringName = &""
-@onready var new_game_button: Button = $VBoxContainer/StartGame
-@onready var exit_button: Button = $VBoxContainer/Exit
+@onready var new_game_button: TextureButton = $VBoxContainer/StartButton
+@onready var how_to_play_button: TextureButton = $VBoxContainer/HowToPlayButton
+@onready var exit_button: TextureButton = $VBoxContainer/ExitButton
 
 func _ready() -> void:
 	pass

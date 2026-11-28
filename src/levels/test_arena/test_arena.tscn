@@ -1,30 +1,53 @@
 [gd_scene format=3 uid="uid://c4oriu76eth52"]
 
+[ext_resource type="Script" uid="uid://dfnqb88l75qgc" path="res://src/levels/test_arena/test_arena.gd" id="1_250wo"]
 [ext_resource type="PackedScene" uid="uid://bg1kfwwdv5yhv" path="res://src/gameplay/player.tscn" id="1_m3eqb"]
 [ext_resource type="Shader" uid="uid://dfbuqsq8c0p3l" path="res://src/gameplay/collidable/event_horizon_stretching.gdshader" id="2_c8hd2"]
 [ext_resource type="Texture2D" uid="uid://cp1voeq64sra7" path="res://assets/sprites/background_cloudy.png" id="2_w1w8j"]
 [ext_resource type="PackedScene" uid="uid://i8ucdg1y72yq" path="res://src/gameplay/collidable/static_celestial.tscn" id="3_w1w8j"]
 [ext_resource type="PackedScene" uid="uid://c317eworr75ky" path="res://src/ui/away_pointer.tscn" id="4_tvd4p"]
 [ext_resource type="PackedScene" uid="uid://dtkykabsvy1gl" path="res://src/gameplay/main_camera.tscn" id="5_eqpnh"]
-[ext_resource type="PackedScene" uid="uid://d1fb6l57sxg4d" path="res://src/gameplay/collidable/planet.tscn" id="6_250wo"]
-[ext_resource type="Shader" uid="uid://dbwxnyash2ukl" path="res://src/levels/test_arena/background_lensing.gdshader" id="7_w1w8j"]
-[ext_resource type="Shader" uid="uid://d4dc2bmayaatu" path="res://src/gameplay/collidable/pixelate_camera.gdshader" id="8_henmx"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_kdj5c"]
-render_priority = 0
-shader = ExtResource("7_w1w8j")
+[ext_resource type="Script" uid="uid://bepulysj3wns2" path="res://src/levels/test_arena/pause_overlay.gd" id="9_eqpnh"]
+[ext_resource type="Texture2D" uid="uid://crmcnxwhqasj8" path="res://src/ui/holey shift white@2x.png" id="9_tvd4p"]
+[ext_resource type="Shader" uid="uid://d0iq1xob8yd0t" path="res://src/ui/pause/pause.gdshader" id="9_w1w8j"]
+[ext_resource type="Shader" uid="uid://c6rolxfrtnjf7" path="res://src/scripts/death_text.gdshader" id="10_eqpnh"]
+[ext_resource type="Texture2D" uid="uid://ckj3qvtmq8xce" path="res://assets/sprites/you_got_sucked2x.png" id="10_tvd4p"]
+[ext_resource type="Shader" uid="uid://uq7mym7b6753" path="res://src/ui/button_effects.gdshader" id="11_pj4qw"]
+[ext_resource type="Texture2D" uid="uid://belu7q1jivlxf" path="res://assets/sprites/restart2x.png" id="12_pj4qw"]
+[ext_resource type="Script" uid="uid://ds1drbpv2lmbo" path="res://src/ui/button_effects.gd" id="13_henmx"]
+[ext_resource type="Texture2D" uid="uid://5vg27bwrda3m" path="res://src/ui/resume@2x.png" id="14_44jli"]
+[ext_resource type="Script" uid="uid://6vogkanjmtko" path="res://src/scripts/death_overlay.gd" id="14_de0a3"]
+[ext_resource type="Texture2D" uid="uid://cucobatfp2ym4" path="res://src/ui/quit@2x.png" id="14_henmx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cfwyv"]
 size = Vector2(428, 234)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2ybf6"]
-shader = ExtResource("8_henmx")
-shader_parameter/pixelation = 0.7010000332975
-shader_parameter/opacity = 0.298000014155
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_88rhy"]
+shader = ExtResource("9_w1w8j")
+shader_parameter/treshold = 1.0
 
-[node name="BackgroundSprite" type="Sprite2D" unique_id=1230745236]
-z_index = -1
-material = SubResource("ShaderMaterial_kdj5c")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_44jli"]
+shader = ExtResource("11_pj4qw")
+shader_parameter/percentage = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ppd8k"]
+shader = ExtResource("11_pj4qw")
+shader_parameter/percentage = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cfwyv"]
+shader = ExtResource("11_pj4qw")
+shader_parameter/percentage = 0.0
+
+[sub_resource type="InputEventKey" id="InputEventKey_henmx"]
+device = -1
+keycode = 82
+unicode = 114
+
+[sub_resource type="Shortcut" id="Shortcut_2ybf6"]
+events = [SubResource("InputEventKey_henmx")]
+
+[node name="TestArena" type="Node2D" unique_id=1945165558]
+script = ExtResource("1_250wo")
 
 [node name="CameraBoundary" type="Area2D" parent="." unique_id=1434549381]
 position = Vector2(960, 540)
@@ -38,7 +61,7 @@ player = NodePath("../../Player")
 camera_boundary = NodePath("..")
 
 [node name="BackgroundSprite2D" type="Sprite2D" parent="CameraBoundary/MainCamera" unique_id=1125420232]
-modulate = Color(0.8901961, 0.3529412, 0.37254903, 1)
+modulate = Color(2.6880271, 1.1288747, 1.185778, 1)
 z_index = -1
 scale = Vector2(1.08, 1.08)
 texture = ExtResource("2_w1w8j")
@@ -46,14 +69,6 @@ texture = ExtResource("2_w1w8j")
 [node name="CameraBoundaryShape" type="CollisionShape2D" parent="CameraBoundary" unique_id=118333850]
 position = Vector2(-1, -2)
 shape = SubResource("RectangleShape2D_cfwyv")
-
-[node name="Planet2" parent="." unique_id=649626695 instance=ExtResource("6_250wo")]
-position = Vector2(738.99994, 801.99994)
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="Planet" parent="." unique_id=524732889 instance=ExtResource("6_250wo")]
-position = Vector2(723.99994, 255.99998)
-scale = Vector2(0.99999994, 0.99999994)
 
 [node name="StaticCelestial" parent="." unique_id=1448866130 instance=ExtResource("3_w1w8j")]
 position = Vector2(923.9999, 413.99994)
@@ -87,12 +102,113 @@ scale = Vector2(0.99999994, 0.99999994)
 target = NodePath("../Player")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1957077379]
+process_mode = 3
 
-[node name="PixelateEffect" type="ColorRect" parent="CanvasLayer" unique_id=1549638312]
+[node name="DeathOverlay" type="ColorRect" parent="CanvasLayer" unique_id=687465885]
 visible = false
-material = SubResource("ShaderMaterial_2ybf6")
+self_modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+script = ExtResource("14_de0a3")
+death_text_shader = ExtResource("10_eqpnh")
+
+[node name="YouGotSucked" type="TextureRect" parent="CanvasLayer/DeathOverlay" unique_id=1376836499]
+visible = false
+layout_mode = 0
+offset_right = 1625.0
+offset_bottom = 694.0
+texture = ExtResource("10_tvd4p")
+
+[node name="YouWentTooFar" type="TextureRect" parent="CanvasLayer/DeathOverlay" unique_id=994799183]
+visible = false
+layout_mode = 0
+offset_right = 1625.0
+offset_bottom = 694.0
+texture = ExtResource("10_tvd4p")
+
+[node name="PauseOverlay" type="ColorRect" parent="CanvasLayer" unique_id=1753375912]
+material = SubResource("ShaderMaterial_88rhy")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("9_eqpnh")
+buttons_init_pos = Vector2(81, 951)
+
+[node name="Logo" type="TextureRect" parent="CanvasLayer/PauseOverlay" unique_id=1621750353]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -775.0
+offset_top = -319.0
+offset_right = -184.0
+offset_bottom = 339.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("9_tvd4p")
+
+[node name="Resume" type="TextureButton" parent="CanvasLayer/PauseOverlay" unique_id=1673030403]
+material = SubResource("ShaderMaterial_44jli")
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 73.0
+offset_top = -366.0
+offset_right = 897.0
+offset_bottom = -48.0
+grow_vertical = 0
+scale = Vector2(0.315, 0.315)
+texture_normal = ExtResource("14_44jli")
+script = ExtResource("13_henmx")
+
+[node name="Quit" type="TextureButton" parent="CanvasLayer/PauseOverlay" unique_id=256462209]
+material = SubResource("ShaderMaterial_ppd8k")
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 73.0
+offset_top = -260.0
+offset_right = 897.0
+offset_bottom = 58.0
+grow_vertical = 0
+scale = Vector2(0.315, 0.315)
+texture_normal = ExtResource("14_henmx")
+script = ExtResource("13_henmx")
+
+[node name="Retry" type="TextureButton" parent="CanvasLayer" unique_id=1590774248]
+material = SubResource("ShaderMaterial_cfwyv")
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -161.0
+offset_right = 825.0
+offset_bottom = 157.0
+grow_vertical = 0
+scale = Vector2(0.505, 0.505)
+shortcut = SubResource("Shortcut_2ybf6")
+texture_normal = ExtResource("12_pj4qw")
+stretch_mode = 0
+script = ExtResource("13_henmx")
+
+[connection signal="mouse_entered" from="CanvasLayer/PauseOverlay/Resume" to="CanvasLayer/PauseOverlay/Resume" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PauseOverlay/Resume" to="CanvasLayer/PauseOverlay/Resume" method="_on_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PauseOverlay/Resume" to="CanvasLayer/PauseOverlay" method="_on_resume_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PauseOverlay/Quit" to="CanvasLayer/PauseOverlay/Quit" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PauseOverlay/Quit" to="CanvasLayer/PauseOverlay/Quit" method="_on_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PauseOverlay/Quit" to="CanvasLayer/PauseOverlay" method="_on_quit_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/Retry" to="CanvasLayer/Retry" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/Retry" to="CanvasLayer/Retry" method="_on_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/Retry" to="." method="_on_retry_pressed"]

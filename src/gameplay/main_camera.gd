@@ -14,7 +14,8 @@ var in_danger: bool = false
 var distance_to_danger: float = INF
 var radius: float = 0
 var player_radius: float = 0
-
+var focus_on: Vector2
+var animating_death: bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	global_position = self.get_viewport_rect().get_center()
@@ -27,8 +28,10 @@ func _ready() -> void:
 		.shape as CircleShape2D).radius * player.scale.x
 	SignalBus.connect_signal("danger_proximity", danger_proximity_handler)
 	SignalBus.connect_signal("safe_distance", safe_distance_handler)
+	SignalBus.connect_signal("player_died", player_died_handler)
 
 func _process(delta: float) -> void:
+	if animating_death: return
 	if in_danger:
 		distance_to_danger = nearest_danger.distance_to(player.global_position) - player_radius
 		zoom = Vector2.ONE * (camera_zoom + pow(1 - distance_to_danger/radius,2) * 0.2)
@@ -42,6 +45,9 @@ func _process(delta: float) -> void:
 		
 
 func _physics_process(delta: float) -> void:
+	#handled by the tween
+	if animating_death: return
+	
 	player_adjusted = player.global_position.clamp(
 		boundary_rect.position + camera_boundary.global_position,
 		boundary_rect.position + camera_boundary.global_position + boundary_rect.size
@@ -50,6 +56,16 @@ func _physics_process(delta: float) -> void:
 		player_adjusted, 
 		1.0 - pow(smoothing, delta)
 		)
+
+func player_died_handler(data: Array):
+	if data[0] == false:
+		return
+	animating_death = true
+	#focus camera and zoom in on data[1]
+	focus_on = data[1] as Vector2
+	var t = create_tween()
+	t.tween_property(self, "global_position", focus_on, 2)
+	t.parallel().tween_property(self, "camera_zoom", 20, 5)
 
 func danger_proximity_handler(data: Array):
 	nearest_danger = data[0] as Vector2

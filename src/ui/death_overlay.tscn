@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dqdme6ykrhfhn"]
+
+[ext_resource type="Script" uid="uid://6vogkanjmtko" path="res://src/scripts/death_overlay.gd" id="1_tsbgj"]
+[ext_resource type="Shader" uid="uid://c6rolxfrtnjf7" path="res://src/scripts/death_text.gdshader" id="2_i00id"]
+[ext_resource type="Texture2D" uid="uid://ckj3qvtmq8xce" path="res://assets/sprites/you_got_sucked2x.png" id="3_3jv3y"]
+[ext_resource type="Shader" uid="uid://uq7mym7b6753" path="res://src/ui/button_effects.gdshader" id="4_qmtxb"]
+[ext_resource type="Texture2D" uid="uid://belu7q1jivlxf" path="res://assets/sprites/restart2x.png" id="5_odkur"]
+[ext_resource type="Script" uid="uid://ds1drbpv2lmbo" path="res://src/ui/button_effects.gd" id="6_ucure"]
+[ext_resource type="Texture2D" uid="uid://cucobatfp2ym4" path="res://src/ui/quit@2x.png" id="7_7cfxo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cfwyv"]
+shader = ExtResource("4_qmtxb")
+shader_parameter/percentage = 0.0
+
+[sub_resource type="InputEventKey" id="InputEventKey_henmx"]
+device = -1
+keycode = 82
+unicode = 114
+
+[sub_resource type="Shortcut" id="Shortcut_2ybf6"]
+events = [SubResource("InputEventKey_henmx")]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ppd8k"]
+shader = ExtResource("4_qmtxb")
+shader_parameter/percentage = 0.0
+
+[node name="DeathOverlay" type="ColorRect" unique_id=687465885]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+script = ExtResource("1_tsbgj")
+death_text_shader = ExtResource("2_i00id")
+
+[node name="YouGotSucked" type="TextureRect" parent="." unique_id=1376836499]
+visible = false
+layout_mode = 0
+offset_right = 1625.0
+offset_bottom = 694.0
+texture = ExtResource("3_3jv3y")
+
+[node name="YouWentTooFar" type="TextureRect" parent="." unique_id=994799183]
+visible = false
+layout_mode = 0
+offset_right = 1625.0
+offset_bottom = 694.0
+texture = ExtResource("3_3jv3y")
+
+[node name="Retry" type="TextureButton" parent="." unique_id=1590774248]
+material = SubResource("ShaderMaterial_cfwyv")
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -161.0
+offset_right = 825.0
+offset_bottom = 157.0
+grow_vertical = 0
+scale = Vector2(0.505, 0.505)
+shortcut = SubResource("Shortcut_2ybf6")
+texture_normal = ExtResource("5_odkur")
+stretch_mode = 0
+script = ExtResource("6_ucure")
+
+[node name="Quit" type="TextureButton" parent="." unique_id=256462209]
+material = SubResource("ShaderMaterial_ppd8k")
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 413.0
+offset_top = -126.0
+offset_right = 1237.0
+offset_bottom = 192.0
+grow_vertical = 0
+scale = Vector2(0.315, 0.315)
+texture_normal = ExtResource("7_7cfxo")
+script = ExtResource("6_ucure")
+
+[connection signal="mouse_entered" from="Retry" to="Retry" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Retry" to="Retry" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="Quit" to="Quit" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Quit" to="Quit" method="_on_mouse_exited"]

@@ -1,11 +1,31 @@
 [gd_scene format=3 uid="uid://dnqr2s5re132t"]
 
 [ext_resource type="Script" uid="uid://b13kdu7goo8cy" path="res://src/ui/main_menu/main_menu.gd" id="1_m3ldw"]
-[ext_resource type="Texture2D" uid="uid://cuf7uvm37mghw" path="res://assets/sprites/placeholder.jpg" id="2_xre00"]
+[ext_resource type="Texture2D" uid="uid://5m852ydpb6mb" path="res://assets/sprites/background_painty.png" id="2_rcaws"]
+[ext_resource type="Shader" uid="uid://uq7mym7b6753" path="res://src/ui/button_effects.gdshader" id="3_vq6iq"]
+[ext_resource type="Texture2D" uid="uid://colie6yscp7n4" path="res://src/ui/start@2x.png" id="4_5yq15"]
+[ext_resource type="Texture2D" uid="uid://dtds7kxy5vjjh" path="res://src/ui/how to play@2x.png" id="5_133t5"]
+[ext_resource type="Script" uid="uid://ds1drbpv2lmbo" path="res://src/ui/button_effects.gd" id="5_vq6iq"]
+[ext_resource type="Texture2D" uid="uid://cucobatfp2ym4" path="res://src/ui/quit@2x.png" id="6_ofgi2"]
+[ext_resource type="Texture2D" uid="uid://crmcnxwhqasj8" path="res://src/ui/holey shift white@2x.png" id="7_af53c"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t5jfb"]
-texture = ExtResource("2_xre00")
-modulate_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
+texture = ExtResource("2_rcaws")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ppd8k"]
+shader = ExtResource("3_vq6iq")
+shader_parameter/percentage = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_88rhy"]
+shader = ExtResource("3_vq6iq")
+shader_parameter/percentage = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5h5t0"]
+shader = ExtResource("3_vq6iq")
+shader_parameter/percentage = 0.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2ybf6"]
+texture = ExtResource("7_af53c")
 
 [node name="MainMenu" type="Control" unique_id=1064406176]
 layout_mode = 3
@@ -32,38 +52,47 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -200.0
-offset_right = 200.0
-offset_bottom = 200.0
+offset_left = -242.0
+offset_top = -35.00003
+offset_right = 582.0
+offset_bottom = 927.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.56, 0.56)
 alignment = 1
 
-[node name="StartGame" type="Button" parent="VBoxContainer" unique_id=1911030090]
-custom_minimum_size = Vector2(120, 50)
+[node name="StartButton" type="TextureButton" parent="VBoxContainer" unique_id=1995313782]
+material = SubResource("ShaderMaterial_ppd8k")
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "Start Game"
+texture_normal = ExtResource("4_5yq15")
+script = ExtResource("5_vq6iq")
 
-[node name="Exit" type="Button" parent="VBoxContainer" unique_id=1261195309]
-custom_minimum_size = Vector2(120, 50)
+[node name="HowToPlayButton" type="TextureButton" parent="VBoxContainer" unique_id=567502638]
+material = SubResource("ShaderMaterial_88rhy")
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "Exit"
+texture_normal = ExtResource("5_133t5")
+script = ExtResource("5_vq6iq")
 
-[node name="Title" type="Label" parent="." unique_id=634478290]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -20.0
-offset_top = 60.0
-offset_right = 20.0
-offset_bottom = 83.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 70
-text = "Holey Shift"
+[node name="ExitButton" type="TextureButton" parent="VBoxContainer" unique_id=2143946110]
+material = SubResource("ShaderMaterial_5h5t0")
+layout_mode = 2
+texture_normal = ExtResource("6_ofgi2")
+script = ExtResource("5_vq6iq")
 
-[connection signal="pressed" from="VBoxContainer/StartGame" to="." method="_on_new_game_pressed"]
-[connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_exit_pressed"]
+[node name="Logo" type="Panel" parent="." unique_id=876589285]
+layout_mode = 0
+offset_left = 789.00006
+offset_top = 111.0
+offset_right = 829.00006
+offset_bottom = 151.0
+scale = Vector2(7.62, 7.62)
+theme_override_styles/panel = SubResource("StyleBoxTexture_2ybf6")
+
+[connection signal="mouse_entered" from="VBoxContainer/StartButton" to="VBoxContainer/StartButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/StartButton" to="VBoxContainer/StartButton" method="_on_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_new_game_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/HowToPlayButton" to="VBoxContainer/HowToPlayButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/HowToPlayButton" to="VBoxContainer/HowToPlayButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="VBoxContainer/ExitButton" to="VBoxContainer/ExitButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/ExitButton" to="VBoxContainer/ExitButton" method="_on_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/ExitButton" to="." method="_on_exit_pressed"]

@@ -13,6 +13,7 @@ func _ready() -> void:
 	set_process(false)
 	
 func load_scene(_scene_path: String) -> void:
+	SignalBus.clear_all_signals()
 	scene_path = _scene_path
 	
 	var new_load_screen = loading_screen.instantiate()
