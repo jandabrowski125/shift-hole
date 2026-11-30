@@ -19,7 +19,9 @@ func player_died_handler(data: Array):
 	visible = true
 	is_player_dead = true
 	#jesli otrzyma true, to oznacza ze nas wsyslo, else ze wylecielismy
+	#print(data[0])
 	player_died_text = $YouGotSucked if (data[0]) else $YouWentTooFar
+	print(player_died_text)
 	player_died_text.visible = true
 	material_instance = ShaderMaterial.new()
 	material_instance.shader = death_text_shader

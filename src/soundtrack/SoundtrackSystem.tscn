@@ -15,24 +15,32 @@ script = ExtResource("1_lmiu1")
 
 [node name="MainLoopPlayer" type="AudioStreamPlayer" parent="." unique_id=167287302]
 stream = ExtResource("2_q3qbd")
+bus = &"Soundtrack"
 
 [node name="AdditionalLoopPlayer" type="AudioStreamPlayer" parent="." unique_id=1198069739]
 stream = ExtResource("3_jsva1")
+bus = &"Soundtrack"
 
 [node name="SynthLoopPlayer" type="AudioStreamPlayer" parent="." unique_id=1886650414]
 stream = ExtResource("4_jsva1")
+bus = &"Soundtrack"
 
 [node name="MassEffectLoopPlayer" type="AudioStreamPlayer" parent="." unique_id=1689840301]
 stream = ExtResource("5_dqy0v")
+bus = &"Soundtrack"
 
 [node name="CreepyLoopPlayer" type="AudioStreamPlayer" parent="." unique_id=901952808]
 stream = ExtResource("6_16b4y")
+bus = &"Soundtrack"
 
 [node name="DubstepLoopPlayer" type="AudioStreamPlayer" parent="." unique_id=2032421151]
 stream = ExtResource("7_04iha")
+bus = &"Soundtrack"
 
 [node name="ReaperLoopPlayer" type="AudioStreamPlayer" parent="." unique_id=2046202979]
 stream = ExtResource("8_t7slk")
+bus = &"Soundtrack"
 
 [node name="PianoLoopPlayer" type="AudioStreamPlayer" parent="." unique_id=264417610]
 stream = ExtResource("9_0t5dm")
+bus = &"Soundtrack"

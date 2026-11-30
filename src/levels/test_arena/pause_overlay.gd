@@ -3,6 +3,7 @@ extends ColorRect
 const MAIN_MENU_PATH: NodePath = "res://src/ui/main_menu/MainMenu.tscn"
 @export var buttons_init_pos: Vector2
 var is_paused: int = 0
+@export var click_sound: AudioStream
 
 func _ready() -> void:
 	set_treshold(1.0)
@@ -42,9 +43,11 @@ func unpause() -> void:
 	get_tree().paused = false
 
 func _on_resume_pressed() -> void:
+	SfxSystem.play_sfx(click_sound)
 	unpause()
 
 func _on_quit_pressed() -> void:
+	SfxSystem.play_sfx(click_sound)
 	set_process(false)
 	get_tree().paused = false
 	SoundtrackSystem.play_tracks(["mainLoop"])

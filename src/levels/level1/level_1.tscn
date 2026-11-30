@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://crmcnxwhqasj8" path="res://src/ui/holey shift white@2x.png" id="13_u2cw7"]
 [ext_resource type="Shader" uid="uid://uq7mym7b6753" path="res://src/ui/button_effects.gdshader" id="14_o77f3"]
 [ext_resource type="Texture2D" uid="uid://5vg27bwrda3m" path="res://src/ui/resume@2x.png" id="15_cwvcy"]
+[ext_resource type="AudioStream" uid="uid://btqt0rybh0pcu" path="res://assets/sounds/SFX/sound_main_menu3.mp3" id="15_of7xv"]
 [ext_resource type="Script" uid="uid://ds1drbpv2lmbo" path="res://src/ui/button_effects.gd" id="16_74l1k"]
 [ext_resource type="Texture2D" uid="uid://cucobatfp2ym4" path="res://src/ui/quit@2x.png" id="17_qbqe1"]
 [ext_resource type="Texture2D" uid="uid://belu7q1jivlxf" path="res://assets/sprites/restart2x.png" id="18_ea0qg"]
@@ -61,7 +62,7 @@ shader = ExtResource("5_2j63a")
 [node name="planets" type="Node2D" parent="." unique_id=1790967043]
 
 [node name="Wormhole" parent="." unique_id=1749744981 instance=ExtResource("19_1w2cs")]
-position = Vector2(745, 852)
+position = Vector2(764, 912)
 next_background = ExtResource("8_l00el")
 diameter = 100.0
 
@@ -136,11 +137,16 @@ material = SubResource("ShaderMaterial_88rhy")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = 1.0
+offset_right = -2.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 script = ExtResource("12_1tjpm")
 buttons_init_pos = Vector2(81, 951)
+click_sound = ExtResource("15_of7xv")
 
 [node name="Logo" type="TextureRect" parent="CanvasLayer/PauseOverlay" unique_id=1621750353]
 visible = false
