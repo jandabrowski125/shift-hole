@@ -62,10 +62,11 @@ func suck_in(player: Node2D) -> void:
 	tween.tween_property(player, "modulate:a", 0.0, duration)
 
 	await tween.finished
-	complete_level()
+	SceneManager.next_scene()
+	#complete_level()
 
-func complete_level() -> void:
-	if next_level.is_empty():
-		print("No next level set")
-		return
-	get_tree().change_scene_to_file(next_level)
+#func complete_level() -> void:
+	#if next_level.is_empty():
+		#print("No next level set")
+		#return
+	#get_tree().change_scene_to_file(next_level)

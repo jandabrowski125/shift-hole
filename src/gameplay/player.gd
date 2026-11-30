@@ -68,6 +68,7 @@ func _on_collision_trigger_body_entered(body: Node2D) -> void:
 		self.mass += body.mass
 		$GravityArea2D.gravity = self.mass * GRAVITY
 		body.queue_free()
+		
 
 func danger_proximity_handler(data: Array):
 	nearest_danger = data[0] as Vector2
