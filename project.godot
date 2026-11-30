@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 SceneLoader="*uid://did2nrwqwhtbb"
 SceneManager="*uid://b6sqhda61fkq3"
 SignalBus="*uid://nt8m53641r71"
+SoundtrackSystem="*uid://dlywicwk3gs4w"
 
 [display]
 

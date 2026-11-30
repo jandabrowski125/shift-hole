@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dlywicwk3gs4w"]
+
+[ext_resource type="Script" uid="uid://ydm5ln5w0umy" path="res://src/soundtrack/soundtrack_system.gd" id="1_lmiu1"]
+[ext_resource type="AudioStream" uid="uid://dvrr67w2itbgb" path="res://assets/sounds/test2.wav" id="2_b7wcl"]
+[ext_resource type="AudioStream" uid="uid://cx2jepfgr7u48" path="res://assets/sounds/main_bass_hit.wav" id="3_q3qbd"]
+
+[node name="SoundtrackSystem" type="Node" unique_id=1074443514]
+script = ExtResource("1_lmiu1")
+
+[node name="MainLoopPlayer" type="AudioStreamPlayer" parent="." unique_id=167287302]
+stream = ExtResource("2_b7wcl")
+
+[node name="AdditionalLoopPlayer" type="AudioStreamPlayer" parent="." unique_id=1198069739]
+stream = ExtResource("3_q3qbd")

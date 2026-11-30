@@ -10,6 +10,7 @@ func _ready() -> void:
 
 func _on_new_game_pressed() -> void:
 	SceneManager.load_first_level()
+	SoundtrackSystem.play_tracks(["mainLoop", "additionalLoop"])
 
 
 func _on_exit_pressed() -> void:
