@@ -37,6 +37,7 @@ func _on_area_entered(area: Area2D) -> void:
 	
 func suck_in(player: Node2D) -> void:
 	# Stop the player from moving on its own
+	SignalBus.emit("player_succeeded", [2, global_position])
 	player.set_physics_process(false)
 	player.set_process(false)
 	player.set_process_input(false)
@@ -60,7 +61,6 @@ func suck_in(player: Node2D) -> void:
 	tween.tween_property(player, "rotation", player.rotation + TAU * turns, duration)
 	tween.tween_property(player, "scale", Vector2.ONE * 0.01, duration)
 	tween.tween_property(player, "modulate:a", 0.0, duration)
-
 	await tween.finished
 	SceneManager.next_scene()
 	#complete_level()

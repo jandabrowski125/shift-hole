@@ -51,4 +51,3 @@ func _on_gravity_body_entered(body: Node2D) -> void:
 func _on_gravity_body_exited(body: Node2D) -> void:
 	if body.is_in_group("players"):
 		SignalBus.emit("left_gravity_layer")
-	pass # Replace with function body.
