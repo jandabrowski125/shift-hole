@@ -15,12 +15,12 @@ radius = 276.83435
 [sub_resource type="CircleShape2D" id="CircleShape2D_ppd8k"]
 radius = 43.011627
 
-[sub_resource type="CurveTexture" id="CurveTexture_ppd8k"]
+[sub_resource type="CurveTexture" id="CurveTexture_x17na"]
 curve = ExtResource("3_l8ye7")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2ybf6"]
 shader = ExtResource("2_x17na")
-shader_parameter/curve = SubResource("CurveTexture_ppd8k")
+shader_parameter/curve = SubResource("CurveTexture_x17na")
 shader_parameter/strength = 0.5
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pstoq"]

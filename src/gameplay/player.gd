@@ -57,8 +57,8 @@ func _process(delta: float) -> void:
 			#condition for the player to be sucked in
 			freeze = true
 			in_danger = false
-			SignalBus.emit("player_died", [true, nearest_danger])
-			return
+			SignalBus.emit("player_died", [1, nearest_danger])
+			visible = false
 
 func _on_collision_trigger_body_entered(body: Node2D) -> void:
 	if body is RigidBody2D:
@@ -68,6 +68,7 @@ func _on_collision_trigger_body_entered(body: Node2D) -> void:
 		self.mass += body.mass
 		$GravityArea2D.gravity = self.mass * GRAVITY
 		body.queue_free()
+		
 
 func danger_proximity_handler(data: Array):
 	nearest_danger = data[0] as Vector2
@@ -85,7 +86,7 @@ func left_gravity_layer_handler(data: Variant = null):
 	print("Left a layer")
 	if not gravity_layers:
 		print("Player: I escaped all gravity!")
-		SignalBus.emit("player_died", [false, null])
+		SignalBus.emit("player_died", [0, null])
 		freeze = true
 
 @warning_ignore("unused_parameter")

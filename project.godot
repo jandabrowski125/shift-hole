@@ -36,6 +36,7 @@ version_control/autoload_on_startup=true
 
 players="This group contains the player (or more if multiplayer is ever developed)"
 planets=""
+player=""
 
 [input]
 
@@ -54,7 +55,9 @@ escape={
 
 3d/physics_engine="Jolt Physics"
 2d/default_gravity=0.0
-2d/default_gravity_vector=Vector2(0, 0.11)
+2d/default_gravity_vector=Vector2(0, 0)
+2d/default_linear_damp=0.0
+2d/default_angular_damp=0.0
 
 [rendering]
 
