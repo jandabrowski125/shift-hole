@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dvrr67w2itbgb"
-path="res://.godot/imported/test2.wav-00b665ad1a2a0f8ec9c776119888eab0.sample"
+path="res://.godot/imported/test2.wav-fff8f00c0293ded84d553945722710d8.sample"
 
 [deps]
 
-source_file="res://assets/sounds/test2.wav"
-dest_files=["res://.godot/imported/test2.wav-00b665ad1a2a0f8ec9c776119888eab0.sample"]
+source_file="res://assets/sounds/SoundtrackLoops/test2.wav"
+dest_files=["res://.godot/imported/test2.wav-fff8f00c0293ded84d553945722710d8.sample"]
 
 [params]
 

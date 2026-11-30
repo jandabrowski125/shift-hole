@@ -47,4 +47,5 @@ func _on_resume_pressed() -> void:
 func _on_quit_pressed() -> void:
 	set_process(false)
 	get_tree().paused = false
+	SoundtrackSystem.play_tracks(["mainLoop"])
 	SceneLoader.load_scene(MAIN_MENU_PATH)
