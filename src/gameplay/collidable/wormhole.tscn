@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bydvgajqjk212"]
+
+[ext_resource type="Script" uid="uid://b2hnww5qcsl1r" path="res://src/gameplay/collidable/wormhole.gd" id="1_kfkcd"]
+[ext_resource type="Shader" uid="uid://2dqdmgdqcgwp" path="res://src/gameplay/collidable/lensing.gdshader" id="2_grh5k"]
+[ext_resource type="Shader" uid="uid://bu8bpil7d5jve" path="res://src/gameplay/collidable/wormhole.gdshader" id="2_o1omt"]
+[ext_resource type="Curve" uid="uid://bmkudu8s3l5vd" path="res://assets/curves/player_lensing_curve.tres" id="3_o1omt"]
+[ext_resource type="Texture2D" uid="uid://c8bdvhm4ocvvt" path="res://assets/sprites/planet.png" id="4_y0to8"]
+
+[sub_resource type="CurveTexture" id="CurveTexture_x17na"]
+curve = ExtResource("3_o1omt")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_grh5k"]
+shader = ExtResource("2_grh5k")
+shader_parameter/curve = SubResource("CurveTexture_x17na")
+shader_parameter/strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o1omt"]
+shader = ExtResource("2_o1omt")
+shader_parameter/swirl = 3.0
+shader_parameter/speed = 0.5
+shader_parameter/edge_start = 0.17600000836
+shader_parameter/edge_opacity = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x1eyp"]
+radius = 33.0
+
+[node name="Wormhole" type="Area2D" unique_id=1749744981]
+script = ExtResource("1_kfkcd")
+
+[node name="LensingEffect" type="Sprite2D" parent="." unique_id=1782418030]
+material = SubResource("ShaderMaterial_grh5k")
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_y0to8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1372756873]
+material = SubResource("ShaderMaterial_o1omt")
+position = Vector2(0, 2.3841858e-07)
+scale = Vector2(1, 0.985)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1877046253]
+visible = false
+position = Vector2(-5.9604645e-08, 0)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CircleShape2D_x1eyp")

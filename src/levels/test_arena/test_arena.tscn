@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://5vg27bwrda3m" path="res://src/ui/resume@2x.png" id="14_44jli"]
 [ext_resource type="Script" uid="uid://6vogkanjmtko" path="res://src/scripts/death_overlay.gd" id="14_de0a3"]
 [ext_resource type="Texture2D" uid="uid://cucobatfp2ym4" path="res://src/ui/quit@2x.png" id="14_henmx"]
+[ext_resource type="PackedScene" uid="uid://bydvgajqjk212" path="res://src/gameplay/collidable/wormhole.tscn" id="19_tlmei"]
+[ext_resource type="Texture2D" uid="uid://dqfgospoxm34x" path="res://assets/sprites/level_bckgrnds/level_3.png" id="20_71els"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cfwyv"]
 size = Vector2(428, 234)
@@ -91,7 +93,7 @@ scale = Vector2(0.9999996, 0.9999996)
 copy_mode = 2
 
 [node name="Player" parent="." unique_id=851073145 instance=ExtResource("1_m3eqb")]
-position = Vector2(405.99985, 271)
+position = Vector2(530.99976, 202.00006)
 scale = Vector2(0.99999946, 0.99999946)
 shader = ExtResource("2_c8hd2")
 startVelocityX = 100.0
@@ -202,6 +204,11 @@ shortcut = SubResource("Shortcut_2ybf6")
 texture_normal = ExtResource("12_pj4qw")
 stretch_mode = 0
 script = ExtResource("13_henmx")
+
+[node name="Wormhole" parent="." unique_id=1749744981 instance=ExtResource("19_tlmei")]
+position = Vector2(1476, 581)
+next_background = ExtResource("20_71els")
+diameter = 100.0
 
 [connection signal="mouse_entered" from="CanvasLayer/PauseOverlay/Resume" to="CanvasLayer/PauseOverlay/Resume" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="CanvasLayer/PauseOverlay/Resume" to="CanvasLayer/PauseOverlay/Resume" method="_on_mouse_exited"]
