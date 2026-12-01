@@ -39,9 +39,12 @@ func _process(delta: float) -> void:
 	if trauma <= 0.0:
 		offset = Vector2.ZERO
 		trauma = 0
+		SfxSystem.set_danger_volume(0)
 		return
 	trauma = maxf(trauma - trauma_decay * delta, 0.0)
 	offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * max_offset * trauma * trauma #intencjonalny kwadrat
+	
+	SfxSystem.set_danger_volume(trauma)
 		
 
 func _physics_process(delta: float) -> void:

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bg1kfwwdv5yhv" path="res://src/gameplay/player.tscn" id="1_dkiwr"]
 [ext_resource type="Script" uid="uid://dfnqb88l75qgc" path="res://src/levels/test_arena/test_arena.gd" id="1_l00el"]
+[ext_resource type="PackedScene" uid="uid://i8ucdg1y72yq" path="res://src/gameplay/collidable/static_celestial.tscn" id="2_l00el"]
 [ext_resource type="PackedScene" uid="uid://dtkykabsvy1gl" path="res://src/gameplay/main_camera.tscn" id="2_of7xv"]
 [ext_resource type="PackedScene" uid="uid://c317eworr75ky" path="res://src/ui/away_pointer.tscn" id="3_n18jc"]
 [ext_resource type="Shader" uid="uid://dfbuqsq8c0p3l" path="res://src/gameplay/collidable/event_horizon_stretching.gdshader" id="5_2j63a"]
@@ -12,9 +13,11 @@
 [ext_resource type="Texture2D" uid="uid://ckj3qvtmq8xce" path="res://assets/sprites/you_got_sucked2x.png" id="10_ibmqn"]
 [ext_resource type="Shader" uid="uid://d0iq1xob8yd0t" path="res://src/ui/pause/pause.gdshader" id="11_xn083"]
 [ext_resource type="Script" uid="uid://bepulysj3wns2" path="res://src/levels/test_arena/pause_overlay.gd" id="12_1tjpm"]
+[ext_resource type="Texture2D" uid="uid://lxe3vlgmuipo" path="res://assets/sprites/the_universe2x.png" id="13_kgybs"]
 [ext_resource type="Texture2D" uid="uid://crmcnxwhqasj8" path="res://src/ui/holey shift white@2x.png" id="13_u2cw7"]
 [ext_resource type="Shader" uid="uid://uq7mym7b6753" path="res://src/ui/button_effects.gdshader" id="14_o77f3"]
 [ext_resource type="Texture2D" uid="uid://5vg27bwrda3m" path="res://src/ui/resume@2x.png" id="15_cwvcy"]
+[ext_resource type="AudioStream" uid="uid://btqt0rybh0pcu" path="res://assets/sounds/SFX/sound_main_menu3.mp3" id="15_of7xv"]
 [ext_resource type="Script" uid="uid://ds1drbpv2lmbo" path="res://src/ui/button_effects.gd" id="16_74l1k"]
 [ext_resource type="Texture2D" uid="uid://cucobatfp2ym4" path="res://src/ui/quit@2x.png" id="17_qbqe1"]
 [ext_resource type="Texture2D" uid="uid://belu7q1jivlxf" path="res://assets/sprites/restart2x.png" id="18_ea0qg"]
@@ -52,10 +55,15 @@ script = ExtResource("1_l00el")
 
 [node name="static_celestials" type="Node2D" parent="." unique_id=516628961]
 
+[node name="StaticCelestial" parent="static_celestials" unique_id=1448866130 instance=ExtResource("2_l00el")]
+position = Vector2(753, 447)
+scale = Vector2(0.57499987, 0.57499987)
+shader = ExtResource("5_2j63a")
+
 [node name="planets" type="Node2D" parent="." unique_id=1790967043]
 
 [node name="Wormhole" parent="." unique_id=1749744981 instance=ExtResource("19_1w2cs")]
-position = Vector2(813, 236)
+position = Vector2(764, 912)
 next_background = ExtResource("8_l00el")
 diameter = 100.0
 
@@ -85,11 +93,11 @@ position = Vector2(405.99988, 271)
 scale = Vector2(0.9999996, 0.9999996)
 copy_mode = 2
 
-[node name="Player" parent="." unique_id=851073145 instance=ExtResource("1_dkiwr")]
-position = Vector2(534, 252)
+[node name="Player" parent="." unique_id=851073145 groups=["players"] instance=ExtResource("1_dkiwr")]
+position = Vector2(748.00006, 221.00002)
 scale = Vector2(0.99999946, 0.99999946)
 shader = ExtResource("5_2j63a")
-startVelocityX = 100.0
+startVelocityX = 140.0
 
 [node name="AwayPointer" parent="." unique_id=1176296153 node_paths=PackedStringArray("target") instance=ExtResource("3_n18jc")]
 position = Vector2(-92.99993, 41.000122)
@@ -123,18 +131,23 @@ visible = false
 layout_mode = 0
 offset_right = 1625.0
 offset_bottom = 694.0
-texture = ExtResource("10_ibmqn")
+texture = ExtResource("13_kgybs")
 
 [node name="PauseOverlay" type="ColorRect" parent="CanvasLayer" unique_id=1753375912]
 material = SubResource("ShaderMaterial_88rhy")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = 1.0
+offset_right = -2.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 script = ExtResource("12_1tjpm")
 buttons_init_pos = Vector2(81, 951)
+click_sound = ExtResource("15_of7xv")
 
 [node name="Logo" type="TextureRect" parent="CanvasLayer/PauseOverlay" unique_id=1621750353]
 visible = false

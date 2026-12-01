@@ -32,5 +32,22 @@ func next_scene() -> void:
 	if current_scene_index >= len(LEVEL_PATHS_IN_ORDER):
 		SceneLoader.load_scene(MAIN_MENU_PATH)
 		return
+		
+	
+	match current_scene_index:
+		1:
+			SoundtrackSystem.play_tracks(["mainLoop", "additionalLoop","synthLoop","meLoop"])
+			
+
+		2:
+			SoundtrackSystem.play_tracks(["mainLoop", "additionalLoop","meLoop","pianoLoop","creepyLoop"])
+			
+
+		3:
+			SoundtrackSystem.play_tracks(["mainLoop","reaperLoop","dubstepLoop","pianoLoop","meLoop"])
+		
+
+		_:
+			SoundtrackSystem.play_tracks(["mainLoop"])
 
 	SceneLoader.load_scene(LEVEL_PATHS_IN_ORDER[current_scene_index])

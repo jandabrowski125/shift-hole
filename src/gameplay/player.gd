@@ -7,6 +7,7 @@ var nearest_danger: Vector2
 var in_danger: bool = false
 var material_instance: ShaderMaterial
 @export var shader: Shader
+@export var death_sound_1: AudioStream
 
 @export var switchDuration: float = 0.5:
 	set(value):
@@ -58,6 +59,8 @@ func _process(delta: float) -> void:
 			freeze = true
 			in_danger = false
 			SignalBus.emit("player_died", [1, nearest_danger])
+			SfxSystem.play_sfx(death_sound_1)
+			#SoundtrackSystem.play_tracks(["mainLoop"])
 			visible = false
 
 func _on_collision_trigger_body_entered(body: Node2D) -> void:
@@ -88,6 +91,8 @@ func left_gravity_layer_handler(data: Variant = null):
 	if not gravity_layers:
 		print("Player: I escaped all gravity!")
 		SignalBus.emit("player_died", [0, null])
+		SfxSystem.play_sfx(death_sound_1)
+		#SoundtrackSystem.play_tracks(["mainLoop"])
 		freeze = true
 
 @warning_ignore("unused_parameter")

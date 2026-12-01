@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://6vogkanjmtko" path="res://src/scripts/death_overlay.gd" id="9_e1l8f"]
 [ext_resource type="Shader" uid="uid://c6rolxfrtnjf7" path="res://src/scripts/death_text.gdshader" id="10_vtqpp"]
 [ext_resource type="Texture2D" uid="uid://ckj3qvtmq8xce" path="res://assets/sprites/you_got_sucked2x.png" id="11_g5wfy"]
+[ext_resource type="Texture2D" uid="uid://lxe3vlgmuipo" path="res://assets/sprites/the_universe2x.png" id="12_d8v4b"]
 [ext_resource type="Shader" uid="uid://d0iq1xob8yd0t" path="res://src/ui/pause/pause.gdshader" id="12_wgsex"]
 [ext_resource type="Script" uid="uid://bepulysj3wns2" path="res://src/levels/test_arena/pause_overlay.gd" id="13_ls16s"]
 [ext_resource type="Texture2D" uid="uid://crmcnxwhqasj8" path="res://src/ui/holey shift white@2x.png" id="14_t2y28"]
@@ -123,7 +124,7 @@ visible = false
 layout_mode = 0
 offset_right = 1625.0
 offset_bottom = 694.0
-texture = ExtResource("11_g5wfy")
+texture = ExtResource("12_d8v4b")
 
 [node name="PauseOverlay" type="ColorRect" parent="CanvasLayer" unique_id=1753375912]
 material = SubResource("ShaderMaterial_88rhy")

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dnqr2s5re132t"]
 
 [ext_resource type="Script" uid="uid://b13kdu7goo8cy" path="res://src/ui/main_menu/main_menu.gd" id="1_m3ldw"]
+[ext_resource type="AudioStream" uid="uid://bmhii56yp6wsv" path="res://assets/sounds/SFX/sound_main_menu5.mp3" id="2_5yq15"]
+[ext_resource type="AudioStream" uid="uid://xxot65ssaxkk" path="res://assets/sounds/SFX/sound_main_menu4.mp3" id="2_133t5"]
 [ext_resource type="Texture2D" uid="uid://5m852ydpb6mb" path="res://assets/sprites/background_painty.png" id="2_rcaws"]
 [ext_resource type="Shader" uid="uid://uq7mym7b6753" path="res://src/ui/button_effects.gdshader" id="3_vq6iq"]
 [ext_resource type="Texture2D" uid="uid://colie6yscp7n4" path="res://src/ui/start@2x.png" id="4_5yq15"]
@@ -35,6 +37,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_m3ldw")
+click_sound_1 = ExtResource("2_133t5")
+click_sound_2 = ExtResource("2_5yq15")
 
 [node name="Panel" type="Panel" parent="." unique_id=1761512468]
 layout_mode = 1
@@ -93,6 +97,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_2ybf6")
 [connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_new_game_pressed"]
 [connection signal="mouse_entered" from="VBoxContainer/HowToPlayButton" to="VBoxContainer/HowToPlayButton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="VBoxContainer/HowToPlayButton" to="VBoxContainer/HowToPlayButton" method="_on_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/HowToPlayButton" to="." method="_on_how_to_play_button_pressed"]
 [connection signal="mouse_entered" from="VBoxContainer/ExitButton" to="VBoxContainer/ExitButton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="VBoxContainer/ExitButton" to="VBoxContainer/ExitButton" method="_on_mouse_exited"]
 [connection signal="pressed" from="VBoxContainer/ExitButton" to="." method="_on_exit_pressed"]
