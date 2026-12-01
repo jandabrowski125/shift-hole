@@ -67,6 +67,7 @@ func _on_collision_trigger_body_entered(body: Node2D) -> void:
 	if body is RigidBody2D:
 		#Skalowanie CollisionShapes podobno nie działa (testowałem).
 		#Workaround - skalować tylko image. Trochę do dupy, ale fajnie żeby dziura rosła.
+		SfxSystem.play_sfx(preload("res://assets/sounds/SFX/wsysanko.wav"))
 		$Sprite2D.scale *= (self.mass + body.mass)/self.mass
 		self.mass += body.mass
 		$GravityArea2D.gravity = self.mass * GRAVITY

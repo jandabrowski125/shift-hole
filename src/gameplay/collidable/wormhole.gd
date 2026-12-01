@@ -48,6 +48,7 @@ func suck_in(player: Node2D) -> void:
 	var offset := player.global_position - global_position
 	var start_radius := offset.length()
 	var start_angle := offset.angle()
+	SfxSystem.play_sfx(preload("res://assets/sounds/SFX/wygrywanko.wav"))
 
 	# Moves the player along a shrinking spiral (t goes from 0 to 1)
 	var spiral := func(t: float) -> void:
