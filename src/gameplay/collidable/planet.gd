@@ -42,4 +42,3 @@ func calculate_proximity_factor(
 	maximum: float = 0.6
 ):
 	return min(maximum * (1 - distance/100), maximum)
-
