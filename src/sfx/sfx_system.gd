@@ -12,7 +12,7 @@ func set_danger_volume(trauma: float):
 		#return
 	#var input_value = clampf(trauma, 0.0, 1.0)
 	#var curved_volume = volume_curve.sample(input_value)
-	dangerLoop.volume_linear = trauma
+	dangerLoop.volume_linear = trauma 
 
 func play_sfx(sound: AudioStream):
 	var player = AudioStreamPlayer.new()
