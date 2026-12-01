@@ -12,6 +12,8 @@ extends Node
 @onready var dubstepLoop: AudioStreamPlayer = $DubstepLoopPlayer
 @onready var reaperLoop: AudioStreamPlayer = $ReaperLoopPlayer
 @onready var pianoLoop: AudioStreamPlayer = $PianoLoopPlayer
+@onready var shiftyLoop: AudioStreamPlayer = $ItsTimeLoopPlayer
+
 
 var loops
 
@@ -24,7 +26,8 @@ func _ready() -> void:
 		"creepyLoop": creepyLoop,
 		"dubstepLoop": dubstepLoop,
 		"reaperLoop": reaperLoop,
-		"pianoLoop": pianoLoop
+		"pianoLoop": pianoLoop,
+		"shiftyLoop": shiftyLoop
 	}
 	
 	for loop in loops:
