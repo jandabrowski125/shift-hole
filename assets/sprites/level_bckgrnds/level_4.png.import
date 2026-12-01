@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqfgospoxm34x"
-path="res://.godot/imported/level_3.png-9ddd5586214ac300889b04b9089cb2ac.ctex"
+uid="uid://cqwkrxickqbo5"
+path="res://.godot/imported/level_4.png-ecc9bdaf513523575ae6cb9220f17ac1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/level_bckgrnds/level_3.png"
-dest_files=["res://.godot/imported/level_3.png-9ddd5586214ac300889b04b9089cb2ac.ctex"]
+source_file="res://assets/sprites/level_bckgrnds/level_4.png"
+dest_files=["res://.godot/imported/level_4.png-ecc9bdaf513523575ae6cb9220f17ac1.ctex"]
 
 [params]
 
