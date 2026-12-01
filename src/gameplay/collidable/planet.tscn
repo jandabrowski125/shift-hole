@@ -8,7 +8,7 @@ radius = 22.203604
 
 [node name="Planet" type="RigidBody2D" unique_id=851073145 groups=["planet", "planets"]]
 collision_layer = 2
-collision_mask = 3
+collision_mask = 2
 script = ExtResource("1_vfdq1")
 sprite_texture = ExtResource("2_hcs6s")
 
