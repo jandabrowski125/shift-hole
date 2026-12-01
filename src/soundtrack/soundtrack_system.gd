@@ -6,13 +6,25 @@ extends Node
 
 @onready var mainLoop: AudioStreamPlayer = $MainLoopPlayer
 @onready var additionalLoop: AudioStreamPlayer = $AdditionalLoopPlayer
+@onready var synthLoop: AudioStreamPlayer = $SynthLoopPlayer
+@onready var meLoop: AudioStreamPlayer = $MassEffectLoopPlayer
+@onready var creepyLoop: AudioStreamPlayer = $CreepyLoopPlayer
+@onready var dubstepLoop: AudioStreamPlayer = $DubstepLoopPlayer
+@onready var reaperLoop: AudioStreamPlayer = $ReaperLoopPlayer
+@onready var pianoLoop: AudioStreamPlayer = $PianoLoopPlayer
 
 var loops
 
 func _ready() -> void:
 	loops = {
 		"mainLoop": mainLoop, 
-		"additionalLoop": additionalLoop
+		"additionalLoop": additionalLoop,
+		"synthLoop": synthLoop,
+		"meLoop": meLoop,
+		"creepyLoop": creepyLoop,
+		"dubstepLoop": dubstepLoop,
+		"reaperLoop": reaperLoop,
+		"pianoLoop": pianoLoop
 	}
 	
 	for loop in loops:

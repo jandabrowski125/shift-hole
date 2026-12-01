@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://6vogkanjmtko" path="res://src/scripts/death_overlay.gd" id="1_tsbgj"]
 [ext_resource type="Shader" uid="uid://c6rolxfrtnjf7" path="res://src/scripts/death_text.gdshader" id="2_i00id"]
 [ext_resource type="Texture2D" uid="uid://ckj3qvtmq8xce" path="res://assets/sprites/you_got_sucked2x.png" id="3_3jv3y"]
+[ext_resource type="Texture2D" uid="uid://lxe3vlgmuipo" path="res://assets/sprites/the_universe2x.png" id="4_i00id"]
 [ext_resource type="Shader" uid="uid://uq7mym7b6753" path="res://src/ui/button_effects.gdshader" id="4_qmtxb"]
 [ext_resource type="Texture2D" uid="uid://belu7q1jivlxf" path="res://assets/sprites/restart2x.png" id="5_odkur"]
 [ext_resource type="Script" uid="uid://ds1drbpv2lmbo" path="res://src/ui/button_effects.gd" id="6_ucure"]
@@ -47,7 +48,7 @@ visible = false
 layout_mode = 0
 offset_right = 1625.0
 offset_bottom = 694.0
-texture = ExtResource("3_3jv3y")
+texture = ExtResource("4_i00id")
 
 [node name="Retry" type="TextureButton" parent="." unique_id=1590774248]
 material = SubResource("ShaderMaterial_cfwyv")

@@ -15,12 +15,17 @@ run/main_scene="uid://cwvq0cvi68x05"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://bpm4wg5y5067s"
+
 [autoload]
 
 SceneLoader="*uid://did2nrwqwhtbb"
 SceneManager="*uid://b6sqhda61fkq3"
 SignalBus="*uid://nt8m53641r71"
 SoundtrackSystem="*uid://dlywicwk3gs4w"
+SfxSystem="*uid://w16h4kyt1rwo"
 
 [display]
 

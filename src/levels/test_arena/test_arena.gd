@@ -13,6 +13,7 @@ func _process(delta: float) -> void:
 
 
 func _on_retry_pressed() -> void:
+	SfxSystem.play_sfx(preload("res://assets/sounds/SFX/sound_main_menu5.mp3"))
 	SignalBus.clear_all_signals()
 	get_tree().reload_current_scene()
 

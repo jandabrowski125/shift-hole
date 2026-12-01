@@ -62,6 +62,9 @@ func suck_in(player: Node2D) -> void:
 	tween.tween_property(player, "scale", Vector2.ONE * 0.01, duration)
 	tween.tween_property(player, "modulate:a", 0.0, duration)
 	await tween.finished
+	
+	
+	
 	SceneManager.next_scene()
 	#complete_level()
 
