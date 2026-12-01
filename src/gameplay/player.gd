@@ -70,6 +70,7 @@ func _on_collision_trigger_body_entered(body: Node2D) -> void:
 		$Sprite2D.scale *= (self.mass + body.mass)/self.mass
 		self.mass += body.mass
 		$GravityArea2D.gravity = self.mass * GRAVITY
+		SignalBus.emit("planet_collected", body.get_planet_num())
 		body.queue_free()
 		
 
