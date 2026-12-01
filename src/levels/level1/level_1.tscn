@@ -10,9 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://dqfgospoxm34x" path="res://assets/sprites/level_bckgrnds/level_2.png" id="7_1tjpm"]
 [ext_resource type="Script" uid="uid://6vogkanjmtko" path="res://src/scripts/death_overlay.gd" id="8_jqqrh"]
 [ext_resource type="PackedScene" uid="uid://d1fb6l57sxg4d" path="res://src/gameplay/collidable/planet.tscn" id="8_u2cw7"]
-[ext_resource type="Texture2D" uid="uid://bfia2bodib0fk" path="res://assets/sprites/planets/Planeta_2.png" id="9_o77f3"]
+[ext_resource type="Texture2D" uid="uid://dejdn8xkdr8ny" path="res://assets/sprites/planets/Planeta_2.png" id="9_o77f3"]
 [ext_resource type="Shader" uid="uid://c6rolxfrtnjf7" path="res://src/scripts/death_text.gdshader" id="9_xt4h6"]
-[ext_resource type="Texture2D" uid="uid://c5r2qtf1skhd3" path="res://assets/sprites/planets/Planeta_3.png" id="10_cwvcy"]
+[ext_resource type="Texture2D" uid="uid://ceq1xjpph0x1y" path="res://assets/sprites/planets/Planeta_3.png" id="10_cwvcy"]
 [ext_resource type="Texture2D" uid="uid://ckj3qvtmq8xce" path="res://assets/sprites/you_got_sucked2x.png" id="10_ibmqn"]
 [ext_resource type="Shader" uid="uid://d0iq1xob8yd0t" path="res://src/ui/pause/pause.gdshader" id="11_xn083"]
 [ext_resource type="Script" uid="uid://bepulysj3wns2" path="res://src/levels/test_arena/pause_overlay.gd" id="12_1tjpm"]
@@ -21,7 +21,7 @@
 [ext_resource type="Shader" uid="uid://uq7mym7b6753" path="res://src/ui/button_effects.gdshader" id="14_o77f3"]
 [ext_resource type="Shader" uid="uid://cgi6wcis77dnl" path="res://src/gameplay/collidable/planet.gdshader" id="14_qbqe1"]
 [ext_resource type="Texture2D" uid="uid://5vg27bwrda3m" path="res://src/ui/resume@2x.png" id="15_cwvcy"]
-[ext_resource type="Texture2D" uid="uid://dy1vw03etxgjg" path="res://assets/sprites/planets/Planeta_1.png" id="15_ea0qg"]
+[ext_resource type="Texture2D" uid="uid://ddejlqlydrk7f" path="res://assets/sprites/planets/Planeta_1.png" id="15_ea0qg"]
 [ext_resource type="Script" uid="uid://ds1drbpv2lmbo" path="res://src/ui/button_effects.gd" id="16_74l1k"]
 [ext_resource type="Texture2D" uid="uid://cucobatfp2ym4" path="res://src/ui/quit@2x.png" id="17_qbqe1"]
 [ext_resource type="Texture2D" uid="uid://belu7q1jivlxf" path="res://assets/sprites/restart2x.png" id="18_ea0qg"]
@@ -67,7 +67,7 @@ unicode = 114
 [sub_resource type="Shortcut" id="Shortcut_2ybf6"]
 events = [SubResource("InputEventKey_henmx")]
 
-[node name="TestArena" type="Node2D" unique_id=1945165558 groups=["players"]]
+[node name="TestArena2" type="Node2D" unique_id=1945165558 groups=["players"]]
 script = ExtResource("1_l00el")
 
 [node name="CameraBoundary" type="Area2D" parent="." unique_id=1434549381]
@@ -82,7 +82,6 @@ player = NodePath("../../Player")
 camera_boundary = NodePath("..")
 
 [node name="BackgroundSprite2D" type="Sprite2D" parent="CameraBoundary/MainCamera" unique_id=1125420232]
-modulate = Color(2.6880271, 1.1288747, 1.185778, 1)
 z_index = -1
 position = Vector2(5.340576e-05, -4.0000076)
 scale = Vector2(0.7184627, 0.7184627)
@@ -133,7 +132,7 @@ position = Vector2(405.99988, 271)
 scale = Vector2(0.9999996, 0.9999996)
 copy_mode = 2
 
-[node name="Player" parent="." unique_id=1373890357 groups=["players"] instance=ExtResource("1_dkiwr")]
+[node name="Player" parent="." unique_id=1373890357 instance=ExtResource("1_dkiwr")]
 position = Vector2(530.99976, 202.00006)
 scale = Vector2(0.99999946, 0.99999946)
 shader = ExtResource("5_2j63a")

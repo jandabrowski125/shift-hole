@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://d1fb6l57sxg4d"]
 
 [ext_resource type="Script" uid="uid://qvst81lsmhcb" path="res://src/gameplay/collidable/planet.gd" id="1_vfdq1"]
-[ext_resource type="Texture2D" uid="uid://dy1vw03etxgjg" path="res://assets/sprites/planets/Planeta_1.png" id="2_hcs6s"]
+[ext_resource type="Texture2D" uid="uid://ddejlqlydrk7f" path="res://assets/sprites/planets/Planeta_1.png" id="2_hcs6s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cfwyv"]
 radius = 22.203604
 
 [node name="Planet" type="RigidBody2D" unique_id=851073145 groups=["planet", "planets"]]
 collision_layer = 2
-collision_mask = 3
+collision_mask = 2
 script = ExtResource("1_vfdq1")
 sprite_texture = ExtResource("2_hcs6s")
 

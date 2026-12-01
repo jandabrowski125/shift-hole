@@ -46,8 +46,8 @@ shape = SubResource("CircleShape2D_cfwyv")
 debug_color = Color(0.4509804, 0.5686275, 0.5058824, 0.09411765)
 
 [node name="CollisionTrigger" type="Area2D" parent="." unique_id=2045739461]
-collision_layer = 11
-collision_mask = 11
+collision_layer = 15
+collision_mask = 15
 gravity_space_override = 1
 gravity_point = true
 gravity_point_unit_distance = 60.0
