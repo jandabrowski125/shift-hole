@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5r2qtf1skhd3"
-path="res://.godot/imported/Planeta_3.png-8901c190851a5dc693f1f35588664c9d.ctex"
+uid="uid://d2un0chd0kda6"
+path="res://.godot/imported/level_4.png-ecc9bdaf513523575ae6cb9220f17ac1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/planets/Planeta_3.png"
-dest_files=["res://.godot/imported/Planeta_3.png-8901c190851a5dc693f1f35588664c9d.ctex"]
+source_file="res://assets/sprites/level_bckgrnds/level_4.png"
+dest_files=["res://.godot/imported/level_4.png-ecc9bdaf513523575ae6cb9220f17ac1.ctex"]
 
 [params]
 

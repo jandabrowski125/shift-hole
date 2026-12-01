@@ -2,12 +2,10 @@ extends RigidBody2D
 
 @export var sprite_texture: Texture
 @export var planet_num: int
-
 var is_swallowed: bool = false
 var swallowed_by: Node2D = null
 var material_instance: ShaderMaterial
 @export var shader: Shader
-var body_in_proximity: Node2D
 
 func _ready():
 	$Sprite2D.texture = sprite_texture
@@ -44,3 +42,4 @@ func calculate_proximity_factor(
 	maximum: float = 0.6
 ):
 	return min(maximum * (1 - distance/100), maximum)
+

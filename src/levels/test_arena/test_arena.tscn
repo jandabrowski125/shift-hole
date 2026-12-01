@@ -26,7 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://cucobatfp2ym4" path="res://src/ui/quit@2x.png" id="14_henmx"]
 [ext_resource type="Shader" uid="uid://cgi6wcis77dnl" path="res://src/gameplay/collidable/planet.gdshader" id="14_m4vpu"]
 [ext_resource type="PackedScene" uid="uid://bydvgajqjk212" path="res://src/gameplay/collidable/wormhole.tscn" id="19_tlmei"]
-[ext_resource type="Texture2D" uid="uid://dqfgospoxm34x" path="res://assets/sprites/level_bckgrnds/level_3.png" id="20_71els"]
+[ext_resource type="Texture2D" uid="uid://dqfgospoxm34x" path="res://assets/sprites/level_bckgrnds/level_2.png" id="20_71els"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cfwyv"]
 size = Vector2(428, 234)
