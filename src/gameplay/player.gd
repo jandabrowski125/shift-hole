@@ -67,12 +67,11 @@ func _on_collision_trigger_body_entered(body: Node2D) -> void:
 	if body is RigidBody2D:
 		#Skalowanie CollisionShapes podobno nie działa (testowałem).
 		#Workaround - skalować tylko image. Trochę do dupy, ale fajnie żeby dziura rosła.
-		$Sprite2D.scale *= (self.mass + body.mass)/self.mass
-		self.mass += body.mass
-		$GravityArea2D.gravity = self.mass * GRAVITY
+		#$Sprite2D.scale *= (self.mass + body.mass)/self.mass
+		#self.mass += body.mass
+		#$GravityArea2D.gravity = self.mass * GRAVITY
 		SignalBus.emit("planet_collected", body.get_planet_num())
-		body.queue_free()
-		
+		body.become_swallowed(self)
 
 func danger_proximity_handler(data: Array):
 	nearest_danger = data[0] as Vector2
