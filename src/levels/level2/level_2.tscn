@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://et4qh2ujs30v" path="res://assets/sprites/level_bckgrnds/level_3.jpg" id="7_5hgc0"]
 [ext_resource type="Texture2D" uid="uid://dqfgospoxm34x" path="res://assets/sprites/level_bckgrnds/level_2.png" id="7_yaunx"]
 [ext_resource type="PackedScene" uid="uid://d1fb6l57sxg4d" path="res://src/gameplay/collidable/planet.tscn" id="8_vjapo"]
+[ext_resource type="Texture2D" uid="uid://blyocrflyvl2u" path="res://assets/sprites/planets/Planeta_1.png" id="9_3aw0s"]
 [ext_resource type="PackedScene" uid="uid://bg1kfwwdv5yhv" path="res://src/gameplay/player.tscn" id="11_fk062"]
 [ext_resource type="PackedScene" uid="uid://c317eworr75ky" path="res://src/ui/away_pointer.tscn" id="12_o0p75"]
 [ext_resource type="Script" uid="uid://cvdvo8q0mgj07" path="res://src/scripts/planet_collector.gd" id="13_p6ks5"]
@@ -16,6 +17,7 @@
 [ext_resource type="Shader" uid="uid://c6rolxfrtnjf7" path="res://src/scripts/death_text.gdshader" id="17_xs0np"]
 [ext_resource type="Texture2D" uid="uid://ckj3qvtmq8xce" path="res://assets/sprites/you_got_sucked2x.png" id="18_3asoe"]
 [ext_resource type="Texture2D" uid="uid://pg5gm1gw0ukv" path="res://assets/sprites/you_went_too_far.png" id="19_xpqj8"]
+[ext_resource type="AudioStream" uid="uid://xxot65ssaxkk" path="res://assets/sounds/SFX/sound_main_menu4.mp3" id="20_5hgc0"]
 [ext_resource type="Shader" uid="uid://d0iq1xob8yd0t" path="res://src/ui/pause/pause.gdshader" id="20_q0gd0"]
 [ext_resource type="Script" uid="uid://bepulysj3wns2" path="res://src/levels/test_arena/pause_overlay.gd" id="21_4tp1d"]
 [ext_resource type="Texture2D" uid="uid://crmcnxwhqasj8" path="res://src/ui/holey shift white@2x.png" id="22_rwuqy"]
@@ -126,13 +128,16 @@ diameter = 100.0
 position = Vector2(613, 718)
 linear_velocity = Vector2(130, 0)
 angular_velocity = 0.27925268
+sprite_texture = ExtResource("9_3aw0s")
+shader = ExtResource("5_dipg0")
 
 [node name="Planet2" parent="Planets" unique_id=871729524 instance=ExtResource("8_vjapo")]
-position = Vector2(1175, 383)
+position = Vector2(1019, 433)
 linear_velocity = Vector2(-120, 0)
 angular_velocity = 0.34906584
 sprite_texture = SubResource("CompressedTexture2D_16k14")
 planet_num = 1
+shader = ExtResource("5_dipg0")
 
 [node name="Planet3" parent="Planets" unique_id=732981510 instance=ExtResource("8_vjapo")]
 position = Vector2(1131, 775)
@@ -140,6 +145,7 @@ linear_velocity = Vector2(0, -70)
 angular_velocity = 1.0471976
 sprite_texture = SubResource("CompressedTexture2D_ft6nk")
 planet_num = 2
+shader = ExtResource("5_dipg0")
 
 [node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=1166681486]
 position = Vector2(405.99988, 271)
@@ -247,6 +253,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 script = ExtResource("21_4tp1d")
 buttons_init_pos = Vector2(81, 951)
+click_sound = ExtResource("20_5hgc0")
 
 [node name="Logo" type="TextureRect" parent="CanvasLayer/PauseOverlay" unique_id=1621750353]
 visible = false

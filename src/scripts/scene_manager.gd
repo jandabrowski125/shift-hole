@@ -3,8 +3,6 @@ extends Node
 const MAIN_MENU_PATH: NodePath = "res://src/ui/main_menu/MainMenu.tscn"
 const BEGINNING_CUTSCENE_PATH = "" # nalezy to wypelnic
 const LEVEL_PATHS_IN_ORDER: Array[NodePath] = [
-	"res://src/levels/test_arena/test_arena.tscn",
-	"res://src/levels/level1/level_1.tscn",
 	"res://src/levels/level2/level_2.tscn",
 	"res://src/levels/level3/level_3.tscn",
 	"res://src/levels/level4/level_4.tscn"
