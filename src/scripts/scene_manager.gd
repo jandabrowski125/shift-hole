@@ -42,7 +42,7 @@ func next_scene() -> void:
 			
 
 		3:
-			SoundtrackSystem.play_tracks(["mainLoop","reaperLoop","dubstepLoop","pianoLoop","meLoop"])
+			SoundtrackSystem.play_tracks(["mainLoop","reaperLoop","dubstepLoop","pianoLoop","meLoop","shiftyLoop"])
 		
 
 		_:
