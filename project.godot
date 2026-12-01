@@ -43,6 +43,7 @@ version_control/autoload_on_startup=true
 players="This group contains the player (or more if multiplayer is ever developed)"
 planets=""
 player=""
+planet=""
 
 [input]
 

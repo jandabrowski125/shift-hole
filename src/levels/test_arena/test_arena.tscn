@@ -7,22 +7,41 @@
 [ext_resource type="PackedScene" uid="uid://i8ucdg1y72yq" path="res://src/gameplay/collidable/static_celestial.tscn" id="3_w1w8j"]
 [ext_resource type="PackedScene" uid="uid://c317eworr75ky" path="res://src/ui/away_pointer.tscn" id="4_tvd4p"]
 [ext_resource type="PackedScene" uid="uid://dtkykabsvy1gl" path="res://src/gameplay/main_camera.tscn" id="5_eqpnh"]
+[ext_resource type="PackedScene" uid="uid://d1fb6l57sxg4d" path="res://src/gameplay/collidable/planet.tscn" id="8_3t0bw"]
+[ext_resource type="Texture2D" uid="uid://dejdn8xkdr8ny" path="res://assets/sprites/planets/Planeta_2.png" id="9_1hjv1"]
 [ext_resource type="Script" uid="uid://bepulysj3wns2" path="res://src/levels/test_arena/pause_overlay.gd" id="9_eqpnh"]
 [ext_resource type="Texture2D" uid="uid://crmcnxwhqasj8" path="res://src/ui/holey shift white@2x.png" id="9_tvd4p"]
 [ext_resource type="Shader" uid="uid://d0iq1xob8yd0t" path="res://src/ui/pause/pause.gdshader" id="9_w1w8j"]
 [ext_resource type="Shader" uid="uid://c6rolxfrtnjf7" path="res://src/scripts/death_text.gdshader" id="10_eqpnh"]
 [ext_resource type="Texture2D" uid="uid://ckj3qvtmq8xce" path="res://assets/sprites/you_got_sucked2x.png" id="10_tvd4p"]
+[ext_resource type="Texture2D" uid="uid://ceq1xjpph0x1y" path="res://assets/sprites/planets/Planeta_3.png" id="10_vvwjf"]
 [ext_resource type="Shader" uid="uid://uq7mym7b6753" path="res://src/ui/button_effects.gdshader" id="11_pj4qw"]
 [ext_resource type="Texture2D" uid="uid://belu7q1jivlxf" path="res://assets/sprites/restart2x.png" id="12_pj4qw"]
 [ext_resource type="Script" uid="uid://ds1drbpv2lmbo" path="res://src/ui/button_effects.gd" id="13_henmx"]
+[ext_resource type="Texture2D" uid="uid://pg5gm1gw0ukv" path="res://assets/sprites/you_went_too_far.png" id="13_r64by"]
+[ext_resource type="Script" uid="uid://cvdvo8q0mgj07" path="res://src/scripts/planet_collector.gd" id="13_vvwjf"]
 [ext_resource type="Texture2D" uid="uid://5vg27bwrda3m" path="res://src/ui/resume@2x.png" id="14_44jli"]
+[ext_resource type="Texture2D" uid="uid://ddejlqlydrk7f" path="res://assets/sprites/planets/Planeta_1.png" id="14_bumim"]
 [ext_resource type="Script" uid="uid://6vogkanjmtko" path="res://src/scripts/death_overlay.gd" id="14_de0a3"]
 [ext_resource type="Texture2D" uid="uid://cucobatfp2ym4" path="res://src/ui/quit@2x.png" id="14_henmx"]
+[ext_resource type="Shader" uid="uid://cgi6wcis77dnl" path="res://src/gameplay/collidable/planet.gdshader" id="14_m4vpu"]
 [ext_resource type="PackedScene" uid="uid://bydvgajqjk212" path="res://src/gameplay/collidable/wormhole.tscn" id="19_tlmei"]
-[ext_resource type="Texture2D" uid="uid://dqfgospoxm34x" path="res://assets/sprites/level_bckgrnds/level_3.png" id="20_71els"]
+[ext_resource type="Texture2D" uid="uid://dqfgospoxm34x" path="res://assets/sprites/level_bckgrnds/level_2.png" id="20_71els"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cfwyv"]
 size = Vector2(428, 234)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yyco6"]
+shader = ExtResource("14_m4vpu")
+shader_parameter/is_grey = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ei4r3"]
+shader = ExtResource("14_m4vpu")
+shader_parameter/is_grey = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ivnj7"]
+shader = ExtResource("14_m4vpu")
+shader_parameter/is_grey = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_88rhy"]
 shader = ExtResource("9_w1w8j")
@@ -65,6 +84,7 @@ camera_boundary = NodePath("..")
 [node name="BackgroundSprite2D" type="Sprite2D" parent="CameraBoundary/MainCamera" unique_id=1125420232]
 modulate = Color(2.6880271, 1.1288747, 1.185778, 1)
 z_index = -1
+position = Vector2(-94, -97)
 scale = Vector2(1.08, 1.08)
 texture = ExtResource("2_w1w8j")
 
@@ -73,7 +93,7 @@ position = Vector2(-1, -2)
 shape = SubResource("RectangleShape2D_cfwyv")
 
 [node name="StaticCelestial" parent="." unique_id=1448866130 instance=ExtResource("3_w1w8j")]
-position = Vector2(923.9999, 413.99994)
+position = Vector2(794, 489)
 scale = Vector2(0.57499987, 0.57499987)
 shader = ExtResource("2_c8hd2")
 
@@ -88,16 +108,34 @@ scale = Vector2(0.44, 0.44)
 shader = ExtResource("2_c8hd2")
 
 [node name="Wormhole" parent="." unique_id=1749744981 instance=ExtResource("19_tlmei")]
-position = Vector2(781, 250)
+position = Vector2(1003, 808)
 next_background = ExtResource("20_71els")
 diameter = 100.0
+
+[node name="Planets" type="Node2D" parent="." unique_id=1880196598]
+
+[node name="Planet" parent="Planets" unique_id=851073145 instance=ExtResource("8_3t0bw")]
+position = Vector2(709, 262)
+shader = ExtResource("2_c8hd2")
+
+[node name="Planet2" parent="Planets" unique_id=871729524 instance=ExtResource("8_3t0bw")]
+position = Vector2(922, 257)
+sprite_texture = ExtResource("9_1hjv1")
+planet_num = 1
+shader = ExtResource("2_c8hd2")
+
+[node name="Planet4" parent="Planets" unique_id=767408103 instance=ExtResource("8_3t0bw")]
+position = Vector2(1378, 379)
+sprite_texture = ExtResource("10_vvwjf")
+planet_num = 2
+shader = ExtResource("2_c8hd2")
 
 [node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=1166681486]
 position = Vector2(405.99988, 271)
 scale = Vector2(0.9999996, 0.9999996)
 copy_mode = 2
 
-[node name="Player" parent="." unique_id=851073145 groups=["players"] instance=ExtResource("1_m3eqb")]
+[node name="Player" parent="." unique_id=1373890357 instance=ExtResource("1_m3eqb")]
 position = Vector2(530.99976, 202.00006)
 scale = Vector2(0.99999946, 0.99999946)
 shader = ExtResource("2_c8hd2")
@@ -110,6 +148,57 @@ target = NodePath("../Player")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1957077379]
 process_mode = 3
+
+[node name="CollectedPlanets" type="HBoxContainer" parent="CanvasLayer" unique_id=1937855955]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 498.0
+offset_top = -200.0
+offset_right = 10874.0
+offset_bottom = 1514.0
+grow_horizontal = 2
+scale = Vector2(0.07, 0.07)
+script = ExtResource("13_vvwjf")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/CollectedPlanets" unique_id=680239643]
+material = SubResource("ShaderMaterial_yyco6")
+layout_mode = 2
+texture = ExtResource("14_bumim")
+
+[node name="Label" type="Label" parent="CanvasLayer/CollectedPlanets/TextureRect" unique_id=1968935578]
+layout_mode = 0
+offset_left = 1542.8572
+offset_top = 1685.7145
+offset_right = 1582.8572
+offset_bottom = 1708.7145
+text = "Nice!"
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/CollectedPlanets" unique_id=1017098358]
+material = SubResource("ShaderMaterial_ei4r3")
+layout_mode = 2
+texture = ExtResource("9_1hjv1")
+
+[node name="Label" type="Label" parent="CanvasLayer/CollectedPlanets/TextureRect2" unique_id=1426559863]
+layout_mode = 0
+offset_left = 1542.8572
+offset_top = 1471.4286
+offset_right = 1590.8572
+offset_bottom = 1494.4286
+text = "Great!"
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/CollectedPlanets" unique_id=1398776478]
+material = SubResource("ShaderMaterial_ivnj7")
+layout_mode = 2
+texture = ExtResource("10_vvwjf")
+
+[node name="Label" type="Label" parent="CanvasLayer/CollectedPlanets/TextureRect3" unique_id=652749567]
+layout_mode = 0
+offset_left = 1542.8572
+offset_top = 1500.0
+offset_right = 1613.8572
+offset_bottom = 1523.0
+text = "Amazing!"
+horizontal_alignment = 1
 
 [node name="DeathOverlay" type="ColorRect" parent="CanvasLayer" unique_id=687465885]
 visible = false
@@ -135,7 +224,7 @@ visible = false
 layout_mode = 0
 offset_right = 1625.0
 offset_bottom = 694.0
-texture = ExtResource("10_tvd4p")
+texture = ExtResource("13_r64by")
 
 [node name="PauseOverlay" type="ColorRect" parent="CanvasLayer" unique_id=1753375912]
 material = SubResource("ShaderMaterial_88rhy")
