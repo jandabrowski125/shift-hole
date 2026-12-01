@@ -25,7 +25,7 @@ SceneLoader="*uid://did2nrwqwhtbb"
 SceneManager="*uid://b6sqhda61fkq3"
 SignalBus="*uid://nt8m53641r71"
 SoundtrackSystem="*uid://dlywicwk3gs4w"
-SfxSystem="*uid://b5a0x5smnrla5"
+SfxSystem="*uid://w16h4kyt1rwo"
 
 [display]
 

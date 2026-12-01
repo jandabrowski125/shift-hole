@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://w16h4kyt1rwo"]
 
 [ext_resource type="Script" uid="uid://b5a0x5smnrla5" path="res://src/sfx/sfx_system.gd" id="1_efxaw"]
+[ext_resource type="AudioStream" uid="uid://cenfwjai5tc03" path="res://assets/sounds/SFX/danger_zone.wav" id="2_fh7eu"]
+[ext_resource type="Curve" uid="uid://denrp623bv4jk" path="res://assets/curves/volume_curve.tres" id="2_ta4lb"]
 
 [node name="SfxSystem" type="Node" unique_id=1486930833]
 script = ExtResource("1_efxaw")
+volume_curve = ExtResource("2_ta4lb")
+
+[node name="DangerZoneLoopPlayer" type="AudioStreamPlayer" parent="." unique_id=968592114]
+stream = ExtResource("2_fh7eu")
