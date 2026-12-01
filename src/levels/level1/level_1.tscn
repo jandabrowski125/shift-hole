@@ -67,7 +67,7 @@ unicode = 114
 [sub_resource type="Shortcut" id="Shortcut_2ybf6"]
 events = [SubResource("InputEventKey_henmx")]
 
-[node name="TestArena" type="Node2D" unique_id=1945165558 groups=["players"]]
+[node name="TestArena2" type="Node2D" unique_id=1945165558 groups=["players"]]
 script = ExtResource("1_l00el")
 
 [node name="CameraBoundary" type="Area2D" parent="." unique_id=1434549381]

@@ -67,7 +67,7 @@ unicode = 114
 [sub_resource type="Shortcut" id="Shortcut_2ybf6"]
 events = [SubResource("InputEventKey_henmx")]
 
-[node name="TestArena" type="Node2D" unique_id=1945165558 groups=["players"]]
+[node name="TestArena2" type="Node2D" unique_id=1945165558 groups=["players"]]
 script = ExtResource("1_oniky")
 
 [node name="CameraBoundary" type="Area2D" parent="." unique_id=1434549381]
@@ -82,7 +82,6 @@ player = NodePath("../../Player")
 camera_boundary = NodePath("..")
 
 [node name="BackgroundSprite2D" type="Sprite2D" parent="CameraBoundary/MainCamera" unique_id=1125420232]
-modulate = Color(2.6880271, 1.1288747, 1.185778, 1)
 z_index = -1
 position = Vector2(-0.9999695, 18.000023)
 scale = Vector2(0.92331386, 0.92331386)

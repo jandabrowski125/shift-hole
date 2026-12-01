@@ -147,7 +147,7 @@ scale = Vector2(0.9999996, 0.9999996)
 copy_mode = 2
 
 [node name="Player" parent="." unique_id=1373890357 instance=ExtResource("11_fk062")]
-position = Vector2(270, 478)
+position = Vector2(530.99976, 202.00006)
 scale = Vector2(0.99999946, 0.99999946)
 shader = ExtResource("5_dipg0")
 startVelocityX = 100.0
